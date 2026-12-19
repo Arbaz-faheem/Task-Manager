@@ -74,7 +74,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.sherpa.onnx)
+    implementation(files("libs/sherpa-onnx-2.0.4.aar"))
 
     testImplementation(libs.junit)
 }

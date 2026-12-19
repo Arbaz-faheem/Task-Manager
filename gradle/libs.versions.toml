@@ -8,7 +8,6 @@ coreKtx = "1.16.0"
 lifecycleRuntimeKtx = "2.8.7"
 room = "2.7.1"
 coroutines = "1.10.1"
-sherpaOnnx = "v2.0.1"
 junit = "4.13.2"
 
 [libraries]
@@ -30,7 +29,6 @@ androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = 
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
-sherpa-onnx = { group = "com.github.k2-fsa", name = "sherpa-onnx", version.ref = "sherpaOnnx" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 

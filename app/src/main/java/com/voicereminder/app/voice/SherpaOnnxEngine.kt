@@ -9,8 +9,8 @@ import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
 import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
+import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
-import com.k2fsa.sherpa.onnx.VoiceActivityDetector
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -35,7 +35,7 @@ class SherpaOnnxEngine(private val context: Context) {
 
     private val mutex = Mutex()
     private var recognizer: OfflineRecognizer? = null
-    private var vad: VoiceActivityDetector? = null
+    private var vad: Vad? = null
 
     val modelsDir: File
         get() = File(context.filesDir, "models").apply { mkdirs() }
@@ -105,8 +105,7 @@ class SherpaOnnxEngine(private val context: Context) {
                 encoder = encoderPath,
                 decoder = decoderPath,
                 language = "en",
-                task = "transcribe",
-                tailPaddings = -1
+                task = "transcribe"
             )
 
             val modelConfig = OfflineModelConfig(
@@ -147,10 +146,7 @@ class SherpaOnnxEngine(private val context: Context) {
                     numThreads = 1,
                     debug = false
                 )
-                vad = VoiceActivityDetector(
-                    config = vadConfig,
-                    bufferSizeInSeconds = 30.0f
-                )
+                vad = Vad(config = vadConfig)
             }
         }
 
